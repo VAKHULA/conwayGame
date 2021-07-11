@@ -10,39 +10,11 @@
     <title>Game of Life</title>
   </head>
   <body>
-    <svg
-      aria-hidden="true"
-      style="position: absolute; width: 0; height: 0; overflow: hidden"
-      version="1.1"
-      xmlns="http://www.w3.org/2000/svg"
-      xmlns:xlink="http://www.w3.org/1999/xlink"
-    >
-      <defs>
-        <symbol id="icon-pause" viewBox="0 0 24 24">
-          <path
-            d="M14.016 5.016h3.984v13.969h-3.984v-13.969zM6 18.984v-13.969h3.984v13.969h-3.984z"
-          ></path>
-        </symbol>
-        <symbol id="icon-play_arrow" viewBox="0 0 24 24">
-          <path d="M8.016 5.016l10.969 6.984-10.969 6.984v-13.969z"></path>
-        </symbol>
-        <symbol id="icon-shuffle" viewBox="0 0 24 24">
-          <path
-            d="M14.813 13.406l3.141 3.141 2.063-2.063v5.531h-5.531l2.063-2.063-3.141-3.141zM14.484 3.984h5.531v5.531l-2.063-2.063-12.563 12.563-1.406-1.406 12.563-12.563zM10.594 9.188l-1.406 1.406-5.203-5.203 1.406-1.406z"
-          ></path>
-        </symbol>
-        <symbol id="icon-branding_watermark" viewBox="0 0 24 24">
-          <path
-            d="M21 18.984v-6h-9v6h9zM21 3q0.797 0 1.406 0.609t0.609 1.406v13.969q0 0.797-0.609 1.406t-1.406 0.609h-18q-0.797 0-1.406-0.609t-0.609-1.406v-13.969q0-0.797 0.609-1.406t1.406-0.609h18z"
-          ></path>
-        </symbol>
-      </defs>
-    </svg>
 
     <div id="canvasWraper">
       <canvas id="gamefield" width="180" height="100"></canvas>
       <button id="button">
-        <svg class="icon icon-branding_watermark">
+        <svg class="icon">
           <use xlink:href="#icon-branding_watermark"></use>
         </svg>
       </button>
@@ -57,13 +29,14 @@
 
     <div class="buttons">
       <button id="play" title="play/pause">
-        <svg class="icon icon-play_arrow">
-          <use xlink:href="#icon-play_arrow"></use>
+        <svg class="icon">
+          <use href="icons/icon-play_arrow.svg">
         </svg>
       </button>
+
       <button id="random" title="Randomise">
-        <svg class="icon icon-shuffle">
-          <use xlink:href="#icon-shuffle"></use>
+        <svg class="icon">
+          <use href="icons/icon-shuffle.svg">
         </svg>
       </button>
     </div>
