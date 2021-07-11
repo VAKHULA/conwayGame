@@ -10,76 +10,85 @@
     <title>Game of Life</title>
   </head>
   <body>
-
     <div id="canvasWraper">
       <canvas id="gamefield" width="180" height="100"></canvas>
-      <button id="button">
-        <svg class="icon">
-          <use xlink:href="#icon-branding_watermark"></use>
-        </svg>
-      </button>
     </div>
-<div class="swiper">
-  <div class="controls">
-    <header class="header">
-      <h1>Game of Life</h1>
-      <span id="population">Population: <span></span></span>
-      <span id="generation">Generation: <span></span></span>
-    </header>
 
-    <div class="buttons">
-      <button id="play" title="play/pause">
-        <svg class="icon">
-          <use href="icons/icon-play_arrow.svg">
-        </svg>
-      </button>
+    <div class="swiper">
+      <div class="controls">
+        <header class="header">
+          <h1>Game of Life</h1>
+          <span id="population">Population: <span>0</span></span>
+          <span id="generation">Generation: <span>0</span></span>
+        </header>
 
-      <button id="random" title="Randomise">
-        <svg class="icon">
-          <use href="icons/icon-shuffle.svg">
-        </svg>
-      </button>
-    </div>
-    <a
-      href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life"
-      class="link"
-      title="Wiki link to Game of Life"
-      target="_blank"
-    >
-      Game of Life on Wiki
-    </a>
-    <br/>
-    <div class="hidden">
-      <div class="length range__slider" data-min="4" data-max="32">
-        <div class="length__title field-title" data-length='0'>length:</div>
-        <input id="slider" type="range" min="4" max="32" value="16" />
+        <div class="buttons">
+          <button id="play" title="play" style="display: inline-block">
+            <svg class="icon">
+              <use href="icons/icon-play_arrow.svg" />
+            </svg>
+          </button>
+
+          <button id="pause" title="pause" style="display: none">
+            <svg class="icon">
+              <use href="icons/icon-pause.svg" />
+            </svg>
+          </button>
+
+          <button id="random" title="Randomise">
+            <svg class="icon">
+              <use href="icons/icon-shuffle.svg" />
+            </svg>
+          </button>
+        </div>
+        <a
+          href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life"
+          class="link"
+          title="Wiki link to Game of Life"
+          target="_blank"
+        >
+          Game of Life on Wiki
+        </a>
+        <br />
+        <div class="hidden">
+          <div class="length range__slider" data-min="5" data-max="50">
+            <div class="length__title field-title" data-length="10">size:</div>
+            <input id="rangeSlider" type="range" min="5" max="50" value="10" />
+          </div>
+          <div class="length range__slider" data-min="5" data-max="50">
+            <div class="length__title field-title" data-length="10">speed:</div>
+            <input id="speedSlider" type="range" min="5" max="50" value="10" />
+          </div>
+
+          <div class="settings">
+            <span class="settings__title field-title">settings</span>
+            <div class="setting">
+              <input type="checkbox" id="uppercase" checked />
+              <label for="uppercase">Include Uppercase</label>
+            </div>
+            <div class="setting">
+              <input type="checkbox" id="lowercase" checked />
+              <label for="lowercase">Include Lowercase</label>
+            </div>
+            <div class="setting">
+              <input type="checkbox" id="number" checked />
+              <label for="number">Include Numbers</label>
+            </div>
+            <div class="setting">
+              <input type="checkbox" id="symbol" />
+              <label for="symbol">Include Symbols</label>
+            </div>
+          </div>
+        </div>
       </div>
-    
-      <div class="settings">
-        <span class="settings__title field-title">settings</span>
-        <div class="setting">
-          <input type="checkbox" id="uppercase" checked />
-          <label for="uppercase">Include Uppercase</label>
-        </div>
-        <div class="setting">
-          <input type="checkbox" id="lowercase" checked />
-          <label for="lowercase">Include Lowercase</label>
-        </div>
-        <div class="setting">
-          <input type="checkbox" id="number" checked />
-          <label for="number">Include Numbers</label>
-        </div>
-        <div class="setting">
-          <input type="checkbox" id="symbol" />
-          <label for="symbol">Include Symbols</label>
-        </div>
-      </div>
     </div>
 
-  </div>
-</div>
+    <button id="button">
+      <svg class="icon">
+        <use href="icons/icon-branding_watermark.svg" />
+      </svg>
+    </button>
 
-    <!-- <script src="./scripts/BitMapTable.js"></script> -->
     <script src="./scripts/GameOfLife2.js"></script>
 
     <script>
@@ -90,45 +99,30 @@
       const ctx = canvas.getContext("2d");
       ctx.canvas.width = width;
       ctx.canvas.height = height;
-      const iconPlay =
-        '<svg class="icon icon-play_arrow"><use xlink:href="#icon-play_arrow"></use></svg>';
-      const iconPause =
-        '<svg class="icon icon-pause"><use xlink:href="#icon-pause"></use></svg>';
 
       window.onload = () => {
-        const game = new GameOfLife(canvas);
+        const rangeSlider = document.querySelector("#rangeSlider");
+        const populationCount = document.querySelector("#population span");
+        const generationCount = document.querySelector("#generation span");
+        const playButton = document.querySelector("#play");
+        const pauseButton = document.querySelector("#pause");
+        const randomButton = document.querySelector("#random");
+        const fullscreen = document.querySelector("#wraper");
+        const fullScreenButton = document.querySelector("#button");
 
-        // const updateCounts = () => {
-        //   document.querySelector("#population span").innerHTML =
-        //     game.aliveCellsCount;
-        //   document.querySelector("#generation span").innerHTML =
-        //     game.generationCount;
-        // };
-
-        // document.querySelector("#play").addEventListener("click", (e) => {
-        //   game.play(e);
-        // });
-
-        // document.querySelector("#random").addEventListener("click", () => {
-        //   game.randomize();
-        // });
+        const game = new GameOfLife(canvas, {
+          canvasWraper: box,
+          rangeSlider: rangeSlider,
+          populationCount: populationCount,
+          generationCount: generationCount,
+          playButton: playButton,
+          pauseButton: pauseButton,
+          randomButton: randomButton,
+          fullScreenButton: fullScreenButton,
+        });
 
         // let fullscreen = document.querySelector("#wraper");
         // let fullScreenButton = document.querySelector("#button");
-
-        // fullScreenButton.addEventListener("click", () => {
-        //   if (!document.fullscreenElement) {
-        //     fullscreen?.requestFullscreen();
-        //     setTimeout(() => {
-        //       game.resize();
-        //     }, 500);
-        //   } else {
-        //     document.exitFullscreen();
-        //     setTimeout(() => {
-        //       game.resize();
-        //     }, 500);
-        //   }
-        // });
       };
     </script>
   </body>

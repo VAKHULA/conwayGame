@@ -1,4 +1,4 @@
-import {BitMap} from './BitMap'
+import { BitMap } from "./BitMap";
 
 class GameOfLife {
   constructor(canvas) {
@@ -19,9 +19,8 @@ class GameOfLife {
     this.speed = 2; // times per sec
     this.debug = false;
 
-
-    this.map = new BitMap(this.cellsInRows, this.cellsInColumn)
-    console.log(this.map)
+    this.map = new BitMap(this.cellsInRows, this.cellsInColumn);
+    console.log(this.map);
   }
 
   getEmptyArray() {
