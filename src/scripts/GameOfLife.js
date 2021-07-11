@@ -1,7 +1,9 @@
+import {BitMap} from './BitMap'
+
 class GameOfLife {
   constructor(canvas) {
     this.ctx = canvas.getContext("2d");
-    this.cellSize = 5;
+    this.cellSize = 10;
     this.deadColor = `#181818`;
     this.aliveColor = `#FF756B`;
     this.cellsInColumn = Math.floor(canvas.width / this.cellSize) - 1;
@@ -16,6 +18,10 @@ class GameOfLife {
     this.iconPause = "";
     this.speed = 2; // times per sec
     this.debug = false;
+
+
+    this.map = new BitMap(this.cellsInRows, this.cellsInColumn)
+    console.log(this.map)
   }
 
   getEmptyArray() {

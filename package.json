@@ -8,17 +8,34 @@
     "build:parcel": "parcel build --no-minify src/index.html",
     "build": "npm run clean && npm run build:parcel",
     "clean": "rm -rf dist/*",
+    "test": "jest --watch",
     "lint": "eslint src/ --ext .js --ext .jsx",
     "format": "prettier 'src/**/*.{js,html,css}' --write"
   },
   "dependencies": {},
   "devDependencies": {
+    "@babel/core": "^7.14.6",
+    "@babel/preset-env": "^7.14.7",
     "babel-eslint": "^10.1.0",
+    "babel-jest": "^27.0.6",
     "eslint": "^7.30.0",
+    "jest": "^27.0.6",
+    "jest-transform-stub": "^2.0.0",
     "parcel-bundler": "^1.10.3",
     "parcel-plugin-svg-sprite": "^1.4.1",
     "prettier": "^2.3.2",
     "sass": "^1.15.0"
+  },
+  "babel": {
+    "presets": [
+      "@babel/preset-env"
+    ]
+  },
+  "jest": {
+    "transform": {
+      ".+\\.(css|styl|less|sass|scss|png|jpg|ttf|woff|woff2)$": "jest-transform-stub",
+      "^.+\\.js$": "babel-jest"
+    }
   },
   "repository": {
     "type": "git",

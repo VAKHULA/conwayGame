@@ -1,26 +1,29 @@
-import {library} from './lib'
-const q = library[0].value;
-export class BitMapTable {
+export class BitMap {
   constructor(cellsInRows, cellsInColumn) {
     this.cellsInRow = cellsInRows;
     this.cellsInColumn = cellsInColumn;
-    this.array = [[]];
+
+    
+    this.array = this.makeTable(cellsInColumn, cellsInRows);
+   
+
   }
 
   get getTable() {
     return this.array;
   }
 
-  makeRow(cells = this.cellsInRow) {
+  makeRow(cells) {
     return new Array(cells).fill(0);
   }
 
-  makeTable(rows = this.cellsInColumn, cells = this.cellsInRow) {
+  makeTable(rows, cells) {
+
     return new Array(rows).fill(0).map(() => this.makeRow(cells));
   }
 
   addRow(index = 0) {
-    this.array.splice(index, 0, this.makeRow());
+    this.array.splice(index, 0, this.makeRow(this.cellsInRow));
     this.cellsInColumn = this.array.length;
   }
 
@@ -32,9 +35,8 @@ export class BitMapTable {
   }
 
   removeRow(index = 0) {
-    console.log(this.array[index])
-
     this.array.splice(index, 1);
+    this.cellsInColumn = this.array.length
   }
 
   removeColumn(index = 0) {
@@ -55,9 +57,7 @@ export class BitMapTable {
   }
 
   decrease(rows = 0, columns = 0) {
-   
     for (let i = rows; i > 0; i--) {
-      
       this.removeRow(i % 2 === 0 ? 0 : this.cellsInColumn  - 1);
     }
 
@@ -82,7 +82,7 @@ export class BitMapTable {
 
     for (let i = arr[0].length - 1; i >= 0 ; i--) {
       for (let j = arr.length - 1; j >= 0; j--) {
-        temp[i][j] = func(arr[i][j], i, j)
+        temp[j][i] = func(arr[j][i], i, j)
       }
     }
 
@@ -120,15 +120,58 @@ export class BitMapTable {
      });
   }
 
-  init() {
-    this.array = this.makeTable();
+  getCellValue(row, col) {
+    let val = 0;
+
+    try {
+      val = this.array[col][row];
+    } catch (e) {
+      val = 0;
+    }
+
+    return val || 0;
+  }
+
+  setCellValue(row, col, val) {
+    this.array[col][row] = val;
+  }
+
+  getCountOfNeighbours(row, col) {
+    return 0 +
+    this.getCellValue(row - 1, col - 1) +
+    this.getCellValue(row - 1, col) +
+    this.getCellValue(row - 1, col + 1) +
+    this.getCellValue(row, col - 1) +
+    this.getCellValue(row, col + 1) +
+    this.getCellValue(row + 1, col - 1) +
+    this.getCellValue(row + 1, col) +
+    this.getCellValue(row + 1, col + 1)
+  }
+
+  fill(subArr) {
+    this.walk(subArr, (i, row, cell) => {
+      this.array[row][cell] = i;
+     });
+  }
+
+  toList () {
+    let list = [];
+    this.walk(this.array, (i, row, cell) => {
+      list.push({
+        row: row,
+        cell: cell,
+        val: this.array[cell][row],
+        neighbours: this.getCountOfNeighbours(row, cell)
+      })
+    });
+
+    return list;
+  }
+
+  fillFromArr(subArr) {
+    subArr.map((i) => {
+
+      this.array[i.cell][i.row] = i.val;
+    })
   }
 }
-
-const b = new BitMapTable(5, 5);
-
-b.init();
-
-
-b.resize(3,3)
-console.log(b.getTable);
