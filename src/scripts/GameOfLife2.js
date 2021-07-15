@@ -28,6 +28,8 @@ class GameOfLife {
   }
 
   repaint() {
+
+    // this.ctx.clearRect(0, 0,  this.canvas.width,  this.canvas.height);
     this.map.toList().map((i) => {
       const color = i.val === 1 ? this.aliveColor : this.deadColor;
       this.ctx.fillStyle = color;
