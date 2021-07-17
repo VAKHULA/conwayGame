@@ -55,30 +55,108 @@
             <div class="length__title field-title" data-length="10">size:</div>
             <input id="rangeSlider" type="range" min="5" max="50" value="10" />
           </div>
-          <div class="length range__slider" data-min="5" data-max="50">
-            <div class="length__title field-title" data-length="10">speed:</div>
-            <input id="speedSlider" type="range" min="5" max="50" value="10" />
+          <div class="length range__slider" data-min="1" data-max="5">
+            <div class="length__title field-title" data-length="3">speed:</div>
+            <input id="speedSlider" type="range" min="1" max="5" value="3" />
           </div>
-
+          <div class="settings">
+            <span class="settings__title field-title">Insert from list</span>
+            <div class="setting">
+              <select name='options' id="lib">
+                <option disabled>Choise figure</option>
+                <option
+                  value="OOO\n"
+                >
+                  blinker
+                </option>
+                <option
+                  value=".O.\nOOO\nOOO\n"
+                >
+                  bullet heptomino
+                </option>
+                <option
+                  value=".OO.\nO..O\n.OOO\n"
+                >
+                bun
+                </option>
+                <option
+                  value=".OOO\n.O..\n..O.\nOOO.\n"
+                >
+                  houndstooth agar
+                </option>
+                <option
+                  value="O...\nOO..\nO.O.\n.OOO\n"
+                >
+                  butterfly
+                </option>
+                <option
+                value="OO..\nO...\n...O\n..OO\n"
+              >
+              beacon
+              </option>
+              <option
+              value="OO...\nO.O..\n.....\n..O.O\n...OO\n"
+            >
+            bipole
+            </option>
+            <option
+              value="...O..\n.O.O..\n.....O\nOOOOO.\n.....O\n.O.O..\n...O..\n"
+            >
+            by flops
+            </option>
+            <option
+              value="....OOOO....\n............\n..OOOOOOOO..\n............\nOOOOOOOOOOOO\n............\n..OOOOOOOO..\n............\n....OOOO....\n"
+            >
+            4-8-12 diamond
+            </option>
+            <option
+            value="....OO......OO....\n...O.O......O.O...\n...O..........O...\nOO.O..........O.OO\nOO.O.O..OO..O.O.OO\n...O.O.O..O.O.O...\n...O.O.O..O.O.O...\nOO.O.O..OO..O.O.OO\nOO.O..........O.OO\n...O..........O...\n...O.O......O.O...\n....OO......OO....\n"
+          >
+          101
+          </option>
+          <option
+          value="........................O...........\n......................O.O...........\n............OO......OO............OO\n...........O...O....OO............OO\nOO........O.....O...OO..............\nOO........O...O.OO....O.O...........\n..........O.....O.......O...........\n...........O...O....................\n............OO......................\n"
+        >
+        Gosper glider gun
+        </option>
+        <option
+        value="..........OOOO.............\n..........O...O............\n..........O................\n.OO........O..O............\nOO.OO......................\n.OOOO...O..................\n..OO...O.OO........O....OOO\n......O...O........O....O.O\n..OO...O.OO........O....OOO\n.OOOO...O..................\nOO.OO......................\n.OO........O..O............\n..........O................\n..........O...O............\n..........OOOO.............\n"
+      >
+      blinker ship
+      </option>
+      <option
+                  value="...............OO...OO...............\n.....................................\n.....................................\n......OO.....................OO......\n......OO.....................OO......\n.....................................\n...OO...........................OO...\n...OO.........OO.....OO.........OO...\n.........OOO.OO.......OO.OOO.........\n........O.O...............O.O........\n........OO.................OO........\n........O...................O........\n.....................................\n........O...................O........\n.......OO...................OO.......\nO......O.....................O......O\nO...................................O\n.....................................\n.....................................\n.....................................\nO...................................O\nO......O.....................O......O\n.......OO...................OO.......\n........O...................O........\n.....................................\n........O...................O........\n........OO.................OO........\n........O.O...............O.O........\n.........OOO.OO.......OO.OOO.........\n...OO.........OO.....OO.........OO...\n...OO...........................OO...\n.....................................\n......OO.....................OO......\n......OO.....................OO......\n.....................................\n.....................................\n...............OO...OO...............\n"
+                >
+                Beluchenko's p51
+                </option>
+                <option
+                value="....................OO....................\n....................OO....................\n..........................................\n..........................................\n..........................................\n........OO......................OO........\n.........O............OO........O.........\n.........O.O..........O.......O.O.........\n.....O....OO..........O.......OO....O.....\n.....OOO...............O..........OOO.....\n........O........................O........\n.......OO........................OO.......\n..........................................\n..........................................\n..........................................\n..........................................\n..........................................\n..........................................\n................................O..O......\n.................................OOO......\nOO......................................OO\nOO......................................OO\n......OOO.................................\n......O..O................................\n..........................................\n..........................................\n..........................................\n..........................................\n..........................................\n..........................................\n.......OO........................OO.......\n........O........................O........\n.....OOO..........O...............OOO.....\n.....O....OO.......O..........OO....O.....\n.........O.O.......O..........O.O.........\n.........O........OO............O.........\n........OO......................OO........\n..........................................\n..........................................\n..........................................\n....................OO....................\n....................OO....................\n"
+              >
+              92P156
+              </option>
+              <option
+              value="...O..O..O..O..O..O..O..O..O..O..O...\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\nO...................................O\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\n.....................................\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\nO...................................O\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\n.....................................\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\nO...................................O\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\n.....................................\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\nO...................................O\n.OOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOO.\n.....................................\n.OOOOOOOOOOOOOOO......OOOOOOOOOOOOOO.\nO...............O....O..............O\n.OOOOOOOOOOOOOOOO....OOOOOOOOOOOOOOO.\n.....................................\n.OOOOOOOOOOOOO...OOOO...OOOOOOOOOOOO.\nO.................OO................O\n.OOOOOOOOOOOO............OOOOOOOOOOO.\n.............O..........O............\n.OOOOOOOOOOOOOO........OOOOOOOOOOOOO.\nO..............O......O.............O\n.OOOOOOOOOOOOOOO......OOOOOOOOOOOOOO.\n..........OO....O....O....OO.........\n.OOOOOOO......OOOO..OOOO......OOOOOO.\nO.......O...OO...O..O...OO...O......O\n.OOOOOOO.........O..O.........OOOOOO.\n.........O.....O......O.....O........\n.OOOOOOOOO......O....O......OOOOOOOO.\nO.........O....OO.OO.OO....O........O\n.OOOOOOOOOOO....O....O....OOOOOOOOOO.\n............OO....OO....OO...........\n.OOOOOOO..OOO.O..O..O..O.OOO..OOOOOO.\nO..............OOO..OOO.............O\n.OOOOO......OOO.O....O.OOO......OOOO.\n......O....O..............O....O.....\n.OOOOOO........O......O........OOOOO.\nO......O...OO..O..OO..O..OO...O.....O\n.OOOOOOOO.....O.OO..OO.O.....OOOOOOO.\n.........O..O.OO......OO.O..O........\n.OOOOOOOOO...OO........OO...OOOOOOOO.\nO..........O..............O.........O\n.OOOOOOOOOOOOOOOO....OOOOOOOOOOOOOOO.\n.................OOOO................\n.OOOOOOOOOOOOOOOOO..OOOOOOOOOOOOOOOO.\nO...................................O\n.OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.\n...O..O..O..O..O..O..O..O..O..O..O...\n"
+            >
+            against the grain
+            </option>
+               </select>
+            </div>
+          </div>
+          <br />
           <div class="settings">
             <span class="settings__title field-title">settings</span>
             <div class="setting">
-              <input type="checkbox" id="uppercase" checked />
-              <label for="uppercase">Include Uppercase</label>
-            </div>
-            <div class="setting">
-              <input type="checkbox" id="lowercase" checked />
-              <label for="lowercase">Include Lowercase</label>
-            </div>
-            <div class="setting">
-              <input type="checkbox" id="number" checked />
-              <label for="number">Include Numbers</label>
-            </div>
-            <div class="setting">
-              <input type="checkbox" id="symbol" />
-              <label for="symbol">Include Symbols</label>
+              <input type="checkbox" id="performance" />
+              <label for="performance">Optimise performance</label>
             </div>
           </div>
+          <div class="settings">
+            <div class="setting">
+              <input type="checkbox" id="performance2" />
+              <label for="performance2">Optimise performance 2</label>
+            </div>
+          </div>
+          <br />
         </div>
       </div>
     </div>
@@ -89,7 +167,7 @@
       </svg>
     </button>
 
-    <script src="./scripts/GameOfLife2.js"></script>
+    <script src="./scripts/GameOfLife.js"></script>
 
     <script>
       const box = document.getElementById("canvasWraper");
@@ -109,6 +187,11 @@
         const randomButton = document.querySelector("#random");
         const fullscreen = document.querySelector("#wraper");
         const fullScreenButton = document.querySelector("#button");
+        const speedSlider = document.querySelector("#speedSlider");
+        const performanceCheckbox = document.querySelector("#performance");
+        const performanceCheckbox2 = document.querySelector("#performance2");
+        const lib = document.querySelector("#lib");
+        
 
         const game = new GameOfLife(canvas, {
           canvasWraper: box,
@@ -119,6 +202,10 @@
           pauseButton: pauseButton,
           randomButton: randomButton,
           fullScreenButton: fullScreenButton,
+          speedSlider: speedSlider,
+          performanceCheckbox: performanceCheckbox,
+          performanceCheckbox2: performanceCheckbox2,
+          lib: lib
         });
 
         // let fullscreen = document.querySelector("#wraper");
