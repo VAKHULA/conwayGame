@@ -223,9 +223,10 @@ class GameOfLife {
 
     this.controls.lib.addEventListener("change", (e) => {
       this.isPlaying = false;
-      let d = e.target.value.split('\\n')
-      d = d.map((i) => (i.split('').map((j)=>(j === '.' ? 0 : 1))));
-
+      let d = e.target.value.split('-')
+      d = d.map((i) => (i.split('').map((j)=>(j === 'O' ? 1 : 0))));
+      const transpose = m => m[0].map((x,i) => m.map(x => x[i]))
+      d = transpose(d)
       this.fillArrayWithRandom(1)
 
       this.map.insert(d)
