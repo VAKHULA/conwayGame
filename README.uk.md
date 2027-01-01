@@ -7,12 +7,12 @@
 Чистий HTML, CSS і JavaScript. Без бібліотек і без збирання: Yarn потрібен лише для локального dev-сервера.
 
 <p align="center">
-  <a href="https://vakhula.github.io/conwayGame/">
+  <a href="https://vakhula.github.io/conway-game-of-life/">
     <img src="life.webp" alt="Рушниця Госпера випускає планери по темному полю з крапок: відкрити живу версію" width="100%">
   </a>
 </p>
 
-**Превʼю:** https://vakhula.github.io/conwayGame/
+**Превʼю:** https://vakhula.github.io/conway-game-of-life/
 
 ```
 index.html          сторінка
@@ -83,7 +83,7 @@ GitHub Pages публікує гілку `main`: кожен push оновлює 
 
 У копії цього репозиторію ввімкніть це один раз: Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
 
-Якщо репозиторій називається інакше або сайт має власний домен, змініть посилання `/conwayGame/` у `404.html` і адреси `og:` в `index.html`.
+Якщо репозиторій називається інакше або сайт має власний домен, змініть посилання `/conway-game-of-life/` у `404.html` і адреси `og:` в `index.html`.
 
 ## Автори
 

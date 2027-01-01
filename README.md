@@ -7,12 +7,12 @@
 Plain HTML, CSS and JavaScript. No libraries and no build step: Yarn is only used for the local dev server.
 
 <p align="center">
-  <a href="https://vakhula.github.io/conwayGame/">
+  <a href="https://vakhula.github.io/conway-game-of-life/">
     <img src="life.webp" alt="The Gosper glider gun fires gliders across a dark field of dots: open the live version" width="100%">
   </a>
 </p>
 
-**Live preview:** https://vakhula.github.io/conwayGame/
+**Live preview:** https://vakhula.github.io/conway-game-of-life/
 
 ```
 index.html          page
@@ -83,7 +83,7 @@ GitHub Pages publishes the `main` branch: every push updates the site in about a
 
 In a copy of this repository, turn it on once: Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
 
-If the repository has a different name or the site gets its own domain, change the `/conwayGame/` links in `404.html` and the `og:` addresses in `index.html`.
+If the repository has a different name or the site gets its own domain, change the `/conway-game-of-life/` links in `404.html` and the `og:` addresses in `index.html`.
 
 ## Credits
 
